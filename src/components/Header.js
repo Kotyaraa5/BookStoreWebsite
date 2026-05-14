@@ -3,113 +3,124 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
-const Header = ({ variant = 'dark' }) => {
+const Header = () => {
   const location = useLocation();
-  const { user, openModal, logout } = useAuth();
+  const { user, openLoginModal, openProfileModal } = useAuth();
   const { cartCount, toggleCart } = useCart();
 
   const isActive = (path) => location.pathname === path;
 
-  const headerStyle = {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: variant === 'dark' ? '15px 60px' : '40px 80px',
-    backgroundColor: variant === 'dark' ? '#5c4d43' : 'transparent',
-    color: variant === 'dark' ? 'white' : 'inherit',
-    position: 'relative',
-    zIndex: 10,
-  };
-
-  const logoStyle = {
-    fontFamily: 'serif',
-    fontSize: variant === 'dark' ? '22px' : '24px',
-    letterSpacing: '1px',
-    textTransform: 'uppercase',
-  };
-
-  const navStyle = {
-    display: 'flex',
-    gap: '30px',
-  };
-
-  const linkStyle = (active) => ({
-    color: active ? (variant === 'dark' ? 'white' : '#2d2926') : (variant === 'dark' ? 'rgba(255,255,255,0.7)' : '#6b665f'),
-    fontSize: '14px',
-    position: 'relative',
-  });
-
-  const activeLinkAfter = {
-    content: '""',
-    position: 'absolute',
-    bottom: '-5px',
-    left: '0',
-    width: '100%',
-    height: '1px',
-    background: variant === 'dark' ? 'white' : '#2d2926',
-    borderRadius: '50%',
-  };
-
-  const userAreaStyle = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '20px',
-  };
-
-  const cartBtnStyle = {
-    color: 'white',
-    textDecoration: 'none',
-    fontSize: '14px',
-    cursor: 'pointer',
-  };
-
-  const loginBtnStyle = {
-    border: '1px solid rgba(255,255,255,0.4)',
-    padding: '8px 25px',
-    color: 'white',
-    textDecoration: 'none',
-    fontSize: '14px',
-    cursor: 'pointer',
-  };
-
-  const userBtnStyle = {
-    color: 'white',
-    textDecoration: 'none',
-    fontSize: '14px',
-    cursor: 'pointer',
-  };
-
   return (
-    <header style={headerStyle}>
-      <div style={logoStyle}>
-        <Link to="/" style={{ color: variant === 'dark' ? 'white' : 'inherit' }}>READWELL</Link>
-      </div>
-      <nav style={navStyle}>
-        <Link to="/" style={linkStyle(isActive('/'))}>
+    <header style={{
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '15px 60px',
+      backgroundColor: 'var(--bg-brown)',
+      color: 'white',
+      position: 'sticky',
+      top: 0,
+      zIndex: 100,
+    }}>
+      <Link to="/" style={{
+        fontSize: '22px',
+        letterSpacing: '0.1em',
+        textTransform: 'uppercase',
+        color: 'white',
+      }}>
+        READWELL
+      </Link>
+      
+      <div style={{
+        position: 'absolute',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        display: 'flex',
+        gap: '40px',
+      }}>
+        <Link to="/" style={{
+          color: 'white',
+          fontSize: '14px',
+          paddingBottom: '5px',
+          borderBottom: isActive('/') ? '1px solid white' : 'none',
+        }}>
           Главная
-          {isActive('/') && <span style={activeLinkAfter}></span>}
         </Link>
-        <Link to="/shop" style={linkStyle(isActive('/shop'))}>
+        <Link to="/shop" style={{
+          color: 'rgba(255,255,255,0.7)',
+          fontSize: '14px',
+          paddingBottom: '5px',
+          borderBottom: isActive('/shop') ? '1px solid white' : 'none',
+        }}>
           Магазин
-          {isActive('/shop') && <span style={activeLinkAfter}></span>}
         </Link>
-        <Link to="/mybooks" style={linkStyle(isActive('/mybooks'))}>
+        <Link to="/mybooks" style={{
+          color: 'rgba(255,255,255,0.7)',
+          fontSize: '14px',
+          paddingBottom: '5px',
+          borderBottom: isActive('/mybooks') ? '1px solid white' : 'none',
+        }}>
           Мои книги
-          {isActive('/mybooks') && <span style={activeLinkAfter}></span>}
         </Link>
-        <Link to="/delivery" style={linkStyle(isActive('/delivery'))}>
-          Доставка
-          {isActive('/delivery') && <span style={activeLinkAfter}></span>}
-        </Link>
-      </nav>
-      <div style={userAreaStyle}>
-        <button onClick={toggleCart} style={cartBtnStyle}>
-          Корзина {cartCount > 0 && <span style={{ color: '#d17a22' }}>+{cartCount}</span>}
+      </div>
+      
+      <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+        <button onClick={toggleCart} style={{
+          color: 'white',
+          fontSize: '14px',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+        }}>
+          Корзина {cartCount > 0 && <span style={{ color: 'var(--accent-orange)' }}>+{cartCount}</span>}
         </button>
+        
         {user ? (
-          <button onClick={logout} style={userBtnStyle}>{user.name}</button>
+          <button onClick={openProfileModal} style={{
+            border: '1px solid rgba(255,255,255,0.4)',
+            padding: '8px 20px',
+            color: 'white',
+            fontSize: '14px',
+            cursor: 'pointer',
+            background: 'transparent',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+          }}>
+            {user.avatar ? (
+              <img src={user.avatar} alt="Аватар" style={{
+                width: '24px',
+                height: '24px',
+                borderRadius: '50%',
+                objectFit: 'cover',
+              }} />
+            ) : (
+              <span style={{
+                width: '24px',
+                height: '24px',
+                borderRadius: '50%',
+                background: 'rgba(255,255,255,0.2)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '12px',
+              }}>
+                👤
+              </span>
+            )}
+            {user.firstName}
+          </button>
         ) : (
-          <button onClick={openModal} style={loginBtnStyle}>Войти</button>
+          <button onClick={openLoginModal} style={{
+            border: '1px solid rgba(255,255,255,0.4)',
+            padding: '8px 20px',
+            color: 'white',
+            fontSize: '14px',
+            cursor: 'pointer',
+            background: 'transparent',
+          }}>
+            Войти
+          </button>
         )}
       </div>
     </header>

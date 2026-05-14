@@ -24,175 +24,138 @@ const Shop = () => {
   const [search, setSearch] = useState('');
   const { addToCart } = useCart();
 
-  const wrapperStyle = {
-    display: 'grid',
-    gridTemplateColumns: '320px 1fr',
-    minHeight: '100vh',
-  };
-
-  const sidebarStyle = {
-    backgroundColor: '#e5dec9',
-    padding: '50px 40px',
-    borderRight: '1px solid rgba(0,0,0,0.05)',
-  };
-
-  const sidebarTitleStyle = {
-    fontFamily: 'serif',
-    fontSize: '32px',
-    textTransform: 'uppercase',
-    marginBottom: '30px',
-    fontWeight: 400,
-  };
-
-  const categoryItemStyle = {
-    marginBottom: '12px',
-    fontSize: '18px',
-    color: '#7a756f',
-    display: 'flex',
-    alignItems: 'center',
-    cursor: 'pointer',
-  };
-
-  const categoryBeforeStyle = {
-    content: '"○"',
-    marginRight: '12px',
-    fontSize: '14px',
-  };
-
-  const contentStyle = {
-    padding: '40px 60px',
-  };
-
-  const searchContainerStyle = {
-    display: 'flex',
-    alignItems: 'center',
-    borderBottom: '1px solid #c4bcab',
-    paddingBottom: '10px',
-    marginBottom: '50px',
-    maxWidth: '600px',
-  };
-
-  const searchInputStyle = {
-    background: 'transparent',
-    border: 'none',
-    outline: 'none',
-    fontSize: '20px',
-    width: '100%',
-    color: '#7a756f',
-    paddingLeft: '15px',
-  };
-
-  const sectionHeaderStyle = {
-    fontFamily: 'serif',
-    fontSize: '28px',
-    marginBottom: '25px',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-  };
-
-  const booksRowStyle = {
-    display: 'flex',
-    gap: '25px',
-    marginBottom: '60px',
-    overflowX: 'auto',
-    paddingBottom: '10px',
-  };
-
-  const bookCardStyle = (color) => ({
-    minWidth: '150px',
-    height: '220px',
-    background: color,
-    boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
-    borderRadius: '3px',
-    cursor: 'pointer',
-    transition: 'transform 0.2s',
-  });
-
-  const helpBtnStyle = {
-    position: 'fixed',
-    bottom: '30px',
-    right: '30px',
-    width: '45px',
-    height: '45px',
-    background: '#f1ede3',
-    border: '1px solid #dcd3c1',
-    borderRadius: '10px',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontSize: '20px',
-    color: '#888',
-  };
-
   const handleAddToCart = (book) => {
     addToCart({ ...book, price: 500 });
   };
 
   return (
-    <div style={{ backgroundColor: '#ede6d6', minHeight: '100vh' }}>
-      <Header variant="dark" />
-      <div style={wrapperStyle}>
-        <aside style={sidebarStyle}>
-          <h2 style={sidebarTitleStyle}>КАТЕГОРИИ</h2>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+    <>
+      <Header />
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: '280px 1fr',
+        minHeight: 'calc(100vh - 60px)',
+      }}>
+        <aside style={{
+          backgroundColor: 'var(--bg-sidebar)',
+          padding: '50px 40px',
+          borderRight: '1px solid var(--border-line)',
+        }}>
+          <h2 style={{
+            fontSize: '1.8rem',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            marginBottom: '30px',
+          }}>
+            КАТЕГОРИИ
+          </h2>
+          <ul style={{ padding: 0 }}>
             {categories.map((cat, idx) => (
-              <li key={idx} style={categoryItemStyle}>
-                <span style={categoryBeforeStyle}>○</span>
+              <li key={idx} style={{
+                marginBottom: '15px',
+                fontSize: '1.1rem',
+                color: 'var(--text-muted)',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+              }}>
+                <span style={{ fontSize: '0.8rem' }}>○</span>
                 {cat}
               </li>
             ))}
           </ul>
         </aside>
 
-        <main style={contentStyle}>
-          <div style={searchContainerStyle}>
-            <span>🔍</span>
+        <main style={{
+          padding: '40px 60px',
+        }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            borderBottom: '1px solid var(--border-line)',
+            paddingBottom: '15px',
+            marginBottom: '50px',
+            maxWidth: '600px',
+          }}>
+            <span style={{ fontSize: '1.2rem' }}>🔍</span>
             <input
               type="text"
               placeholder="Введите название книги"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={searchInputStyle}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                outline: 'none',
+                fontSize: '1.2rem',
+                width: '100%',
+                color: 'var(--text-muted)',
+                paddingLeft: '15px',
+              }}
             />
           </div>
 
-          <div style={sectionHeaderStyle}>
-            Вам может понравиться <span>⌃</span>
-          </div>
-          <div style={booksRowStyle}>
-            {mockBooks.map(book => (
-              <div
-                key={book.id}
-                style={bookCardStyle(book.color)}
-                onClick={() => handleAddToCart(book)}
-                title="Нажмите для добавления в корзину"
-              />
-            ))}
-          </div>
-
-          <div style={sectionHeaderStyle}>
-            Лучшие отзывы <span>⌵</span>
-          </div>
-          <div style={booksRowStyle}>
-            {mockBooks.slice(2).map(book => (
-              <div key={book.id} style={bookCardStyle(book.color)} />
-            ))}
-          </div>
-
-          <div style={sectionHeaderStyle}>
-            Популярные новинки <span>⌃</span>
-          </div>
-          <div style={booksRowStyle}>
-            {mockBooks.slice(0, 4).map(book => (
-              <div key={book.id} style={bookCardStyle(book.color)} />
-            ))}
-          </div>
+          {['Вам может понравиться', 'Лучшие отзывы', 'Популярные новинки'].map((section, idx) => (
+            <div key={idx} style={{ marginBottom: '50px' }}>
+              <h3 style={{
+                fontSize: '1.5rem',
+                marginBottom: '25px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+              }}>
+                {section}
+              </h3>
+              <div style={{
+                display: 'flex',
+                gap: '25px',
+                overflowX: 'auto',
+                paddingBottom: '15px',
+              }}>
+                {mockBooks.map(book => (
+                  <div
+                    key={book.id}
+                    onClick={() => handleAddToCart(book)}
+                    style={{
+                      minWidth: '150px',
+                      height: '220px',
+                      background: book.color,
+                      boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      transition: 'transform 0.2s',
+                    }}
+                    onMouseEnter={(e) => e.target.style.transform = 'translateY(-5px)'}
+                    onMouseLeave={(e) => e.target.style.transform = 'translateY(0)'}
+                    title="Нажмите для добавления в корзину"
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
         </main>
       </div>
 
-      <div style={helpBtnStyle}>?</div>
-    </div>
+      <button style={{
+        position: 'fixed',
+        bottom: '30px',
+        right: '30px',
+        width: '50px',
+        height: '50px',
+        background: 'var(--white)',
+        border: '1px solid var(--border-line)',
+        borderRadius: '12px',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        fontSize: '1.2rem',
+        color: 'var(--text-muted)',
+        cursor: 'pointer',
+      }}>
+        ?
+      </button>
+    </>
   );
 };
 

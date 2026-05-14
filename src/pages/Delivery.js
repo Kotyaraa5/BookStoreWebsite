@@ -2,132 +2,94 @@ import React from 'react';
 import Header from '../components/Header';
 
 const Delivery = () => {
-  const containerStyle = {
-    maxWidth: '1000px',
-    margin: '60px auto',
-    padding: '0 40px',
-  };
-
-  const h1Style = {
-    fontFamily: 'serif',
-    fontSize: '64px',
-    textTransform: 'uppercase',
-    marginBottom: '10px',
-    letterSpacing: '2px',
-  };
-
-  const subtitleStyle = {
-    color: '#7a756f',
-    marginBottom: '50px',
-    lineHeight: 1.4,
-  };
-
-  const formLayoutStyle = {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '80px',
-  };
-
-  const inputGroupStyle = {
-    marginBottom: '25px',
-  };
-
-  const inputStyle = {
-    width: '100%',
-    background: 'transparent',
-    border: 'none',
-    borderBottom: '1px solid #c4bcab',
-    padding: '15px 0',
-    fontSize: '24px',
-    color: '#7a756f',
-    fontFamily: 'serif',
-    outline: 'none',
-  };
-
-  const addBookSlotStyle = {
-    border: '1px solid #c4bcab',
-    width: '120px',
-    height: '180px',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: '#7a756f',
-    cursor: 'pointer',
-    marginBottom: '40px',
-    textAlign: 'center',
-    fontSize: '14px',
-  };
-
-  const plusIconStyle = {
-    fontSize: '32px',
-    fontWeight: 200,
-    marginBottom: '10px',
-  };
-
-  const infoRowStyle = {
-    fontSize: '32px',
-    fontFamily: 'serif',
-    marginBottom: '15px',
-  };
-
-  const btnSendStyle = {
-    marginTop: '30px',
-    backgroundColor: '#6b5d54',
-    color: '#dcd3c1',
-    border: 'none',
-    padding: '20px 40px',
-    fontSize: '28px',
-    fontFamily: 'serif',
-    width: '100%',
-    cursor: 'pointer',
-    boxShadow: '0 10px 20px rgba(0,0,0,0.1)',
-  };
-
   return (
-    <div style={{ backgroundColor: '#ede6d6', minHeight: '100vh' }}>
-      <Header variant="dark" />
-
-      <div style={containerStyle}>
-        <h1 style={h1Style}>ДОСТАВКА</h1>
-        <p style={subtitleStyle}>
-          Заполните анкету для рассчета стоимости и срока.<br />
-          Доставка осуществляется через - CDEK.
+    <>
+      <Header />
+      <div style={{
+        maxWidth: '1000px',
+        margin: '0 auto',
+        padding: '60px 40px',
+      }}>
+        <h1 style={{
+          fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+          textTransform: 'uppercase',
+          letterSpacing: '0.05em',
+          marginBottom: '15px',
+        }}>
+          ДОСТАВКА
+        </h1>
+        <p style={{
+          color: 'var(--text-muted)',
+          marginBottom: '50px',
+          lineHeight: 1.6,
+        }}>
+          Заполните анкету для рассчёта стоимости и срока.
+          <br />
+          Доставка осуществляется через — CDEK.
         </p>
 
-        <div style={formLayoutStyle}>
-          <div className="inputs">
-            <div style={inputGroupStyle}>
-              <input type="text" placeholder="ФИО" style={inputStyle} />
-            </div>
-            <div style={inputGroupStyle}>
-              <input type="text" placeholder="Город" style={inputStyle} />
-            </div>
-            <div style={inputGroupStyle}>
-              <input type="text" placeholder="Адрес" style={inputStyle} />
-            </div>
-            <div style={inputGroupStyle}>
-              <input type="text" placeholder="Номер телефона" style={inputStyle} />
-            </div>
-            <div style={inputGroupStyle}>
-              <input type="text" placeholder="Почта" style={inputStyle} />
-            </div>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: '80px',
+        }}>
+          <div>
+            {['ФИО', 'Город', 'Адрес', 'Номер телефона', 'Почта'].map((placeholder, idx) => (
+              <div key={idx} style={{ marginBottom: '25px' }}>
+                <input
+                  type="text"
+                  placeholder={placeholder}
+                  style={{
+                    width: '100%',
+                    background: 'transparent',
+                    border: 'none',
+                    borderBottom: '1px solid var(--border-line)',
+                    padding: '15px 0',
+                    fontSize: '1.2rem',
+                    color: 'var(--text-muted)',
+                  }}
+                />
+              </div>
+            ))}
           </div>
 
-          <div className="summary">
-            <div style={addBookSlotStyle}>
-              <span style={plusIconStyle}>+</span>
-              Добавьте книгу
+          <div>
+            <div style={{
+              border: '1px solid var(--border-line)',
+              width: '120px',
+              height: '180px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--text-muted)',
+              cursor: 'pointer',
+              marginBottom: '40px',
+              borderRadius: '4px',
+            }}>
+              <span style={{ fontSize: '2rem', marginBottom: '10px' }}>+</span>
+              <span style={{ fontSize: '0.9rem' }}>Добавьте книгу</span>
             </div>
 
-            <div style={infoRowStyle}>Срок: —</div>
-            <div style={infoRowStyle}>Стоимость: —</div>
+            <div style={{ fontSize: '1.8rem', marginBottom: '15px' }}>Срок: —</div>
+            <div style={{ fontSize: '1.8rem', marginBottom: '30px' }}>Стоимость: —</div>
 
-            <button style={btnSendStyle}>Отправить анкету</button>
+            <button style={{
+              width: '100%',
+              backgroundColor: 'var(--bg-brown)',
+              color: '#dcd3c1',
+              border: 'none',
+              padding: '18px 40px',
+              fontSize: '1.4rem',
+              cursor: 'pointer',
+              boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
+            }}>
+              Отправить анкету
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
