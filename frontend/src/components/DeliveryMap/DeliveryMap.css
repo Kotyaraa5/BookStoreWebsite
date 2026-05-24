@@ -1,0 +1,68 @@
+.delivery-map-wrapper {
+  margin-top: 20px;
+}
+
+.delivery-map-title {
+  font-family: 'Cygre', sans-serif;
+  font-size: 16px;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.delivery-map-container {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+}
+
+.delivery-map {
+  width: 100%;
+  height: 300px;
+  z-index: 1;
+}
+
+.delivery-info-panel {
+  margin-top: 12px;
+  padding: 14px;
+  background-color: var(--color-bg-light);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.delivery-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.delivery-info-label {
+  color: var(--color-text-light);
+}
+
+.delivery-info-value {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.delivery-info-value.highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Исправление z-index для Leaflet в модальных окнах */
+.leaflet-pane {
+  z-index: 10 !important;
+}
+
+.leaflet-control {
+  z-index: 20 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 20 !important;
+}

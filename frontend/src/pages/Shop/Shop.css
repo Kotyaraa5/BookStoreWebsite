@@ -1,0 +1,295 @@
+.shop-page {
+  min-height: calc(100vh - 120px);
+  padding: 45px 60px;
+}
+
+.shop-container {
+  display: flex;
+  gap: 45px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.shop-main {
+  flex: 1;
+}
+
+.search-section {
+  margin-bottom: 45px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: transparent;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--color-border);
+  transition: border-color 0.3s ease;
+}
+
+.search-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.search-input-wrapper:hover .search-icon {
+  opacity: 1;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-family: 'Cygre', sans-serif;
+  font-size: 20px;
+  color: var(--color-text);
+  outline: none;
+}
+
+.search-input:focus {
+  border: none;
+  outline: none;
+}
+
+.search-input-wrapper:focus-within {
+  border-bottom-color: var(--color-primary);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-family: 'Lighthaus', serif;
+  font-size: 36px;
+  color: var(--color-primary);
+}
+
+.toggle-icon {
+  cursor: pointer;
+  font-size: 21px;
+  color: var(--color-primary);
+  transition: transform 0.3s ease;
+  user-select: none;
+}
+
+.toggle-icon:hover {
+  opacity: 0.8;
+}
+
+.toggle-icon.collapsed {
+  transform: rotate(-90deg);
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+/* ===== Большие экраны (1920px+) ===== */
+@media (min-width: 1920px) {
+  .shop-page {
+    padding: 60px 80px;
+  }
+  
+  .shop-container {
+    max-width: 1800px;
+  }
+  
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: 30px;
+  }
+}
+
+/* ===== Ноутбуки (1200px - 1439px) ===== */
+@media (max-width: 1439px) {
+  .shop-page {
+    padding: 40px 50px;
+  }
+  
+  .section-title {
+    font-size: 32px;
+  }
+}
+
+/* ===== Планшеты (768px - 1199px) ===== */
+@media (max-width: 1199px) {
+  .shop-page {
+    padding: 35px 40px;
+  }
+  
+  .shop-container {
+    gap: 35px;
+  }
+  
+  .section-title {
+    font-size: 30px;
+  }
+  
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: 20px;
+  }
+}
+
+/* ===== Планшеты вертикально (768px - 991px) ===== */
+@media (max-width: 991px) {
+  .shop-page {
+    padding: 30px;
+  }
+
+  .shop-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .search-section {
+    margin-bottom: 35px;
+  }
+
+  .search-input {
+    font-size: 18px;
+  }
+  
+  .section-title {
+    font-size: 28px;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: 20px;
+  }
+}
+
+/* ===== Мобильные устройства (до 767px) ===== */
+@media (max-width: 767px) {
+  .shop-page {
+    padding: 20px 16px;
+  }
+
+  .shop-container {
+    gap: 20px;
+  }
+
+  .search-section {
+    margin-bottom: 20px;
+  }
+
+  .search-input-wrapper {
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .search-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .search-input {
+    font-size: 16px;
+  }
+
+  .section-header {
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .toggle-icon {
+    font-size: 16px;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+}
+
+/* ===== Маленькие мобильные (до 480px) ===== */
+@media (max-width: 480px) {
+  .shop-page {
+    padding: 16px 12px;
+  }
+
+  .search-section {
+    margin-bottom: 16px;
+  }
+
+  .search-input-wrapper {
+    gap: 6px;
+    padding: 6px 0;
+  }
+
+  .search-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .search-input {
+    font-size: 15px;
+  }
+
+  .section-header {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .toggle-icon {
+    font-size: 14px;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+}
+
+/* ===== Очень маленькие экраны (до 375px) ===== */
+@media (max-width: 375px) {
+  .shop-page {
+    padding: 12px 10px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+}

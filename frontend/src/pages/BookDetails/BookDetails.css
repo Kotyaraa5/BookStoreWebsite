@@ -1,0 +1,572 @@
+.book-details-page {
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.book-details-container {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 60px;
+  background: var(--color-bg-light);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Слайдер изображений */
+.book-images-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Окно слайдера */
+.slider-window {
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  background: var(--color-white);
+  position: relative;
+}
+
+.slider-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.slider-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slider-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-border);
+  color: var(--color-text-light);
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Кнопки навигации */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.slider-btn:hover {
+  background: var(--color-white);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.slider-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.slider-btn-prev {
+  left: -22px;
+}
+
+.slider-btn-next {
+  right: -22px;
+}
+
+/* Индикаторы (точки) */
+.slider-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.slider-dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.slider-dot.active {
+  background: var(--color-white);
+  transform: scale(1.2);
+}
+
+/* Счетчик изображений */
+.slider-counter {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--color-white);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 10;
+}
+
+/* Информация о книге */
+.book-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.book-title {
+  font-size: 24px;
+  color: var(--color-text);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.book-author {
+  font-size: 22px;
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* Рейтинг */
+.book-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  font-size: 24px;
+  color: var(--color-border);
+}
+
+.star.filled {
+  color: #C67300;
+}
+
+.rating-value {
+  font-size: 20px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* Мета-информация */
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 14px;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.meta-value {
+  font-size: 18px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* Описание */
+.book-description {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.description-title {
+  font-size: 20px;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+/* Выбор типа книги */
+.book-type-section {
+  margin-top: 20px;
+}
+
+.type-title {
+  font-size: 18px;
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+
+.type-options {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.type-option {
+  flex: 1;
+  min-width: 200px;
+  padding: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--color-white);
+}
+
+.type-option:hover {
+  border-color: var(--color-primary);
+}
+
+.type-option.selected {
+  border-color: var(--color-primary);
+  background: rgba(108, 91, 77, 0.05);
+}
+
+.type-option-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.type-radio {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.type-option.selected .type-radio {
+  border-color: var(--color-primary);
+}
+
+.type-radio-inner {
+  width: 10px;
+  height: 10px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.type-option.selected .type-radio-inner {
+  opacity: 1;
+}
+
+.type-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.type-price {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-left: 32px;
+}
+
+/* Цена и кнопка */
+.book-purchase-section {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 2px solid var(--color-border);
+}
+
+.price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.current-price {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.price-currency {
+  font-size: 24px;
+  color: var(--color-text-light);
+}
+
+.buy-button {
+  width: 100%;
+  padding: 20px 40px;
+  font-size: 20px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.buy-button:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(108, 91, 77, 0.3);
+}
+
+.buy-button:disabled {
+  background: var(--color-border);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.my-book-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  background: var(--color-success);
+}
+
+.my-book-btn:hover {
+  background: #3D3229;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+}
+
+/* Секция отзывов */
+.book-reviews-section {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 2px solid var(--color-border);
+}
+
+.reviews-title {
+  font-family: 'Lighthaus', serif;
+  font-size: 32px;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.user-review-info {
+  background-color: var(--color-bg-light);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.user-review-info p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.review-edit-btn {
+  padding: 8px 16px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: 'Cygre', sans-serif;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.review-edit-btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.reviews-notice {
+  background-color: var(--color-bg-light);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: center;
+  color: var(--color-text-light);
+  font-size: 16px;
+}
+
+.reviews-loading {
+  text-align: center;
+  padding: 30px;
+  color: var(--color-text-light);
+  font-size: 16px;
+}
+
+/* Адаптивность */
+@media (max-width: 968px) {
+  .book-details-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 30px;
+  }
+
+  .slider-container {
+    max-width: 300px;
+  }
+
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .slider-btn-prev {
+    left: -15px;
+  }
+
+  .slider-btn-next {
+    right: -15px;
+  }
+
+  .book-title {
+    font-size: 28px;
+  }
+
+  .type-options {
+    flex-direction: column;
+  }
+
+  .type-option {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-details-page {
+    padding: 20px 15px;
+  }
+
+  .book-details-container {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .slider-container {
+    max-width: 250px;
+  }
+
+  .slider-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .slider-btn-prev {
+    left: -10px;
+  }
+
+  .slider-btn-next {
+    right: -10px;
+  }
+
+  .slider-dots {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .slider-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .slider-counter {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .book-title {
+    font-size: 24px;
+  }
+
+  .book-author {
+    font-size: 18px;
+  }
+
+  .current-price {
+    font-size: 32px;
+  }
+
+  .buy-button {
+    padding: 16px 24px;
+    font-size: 18px;
+  }
+}

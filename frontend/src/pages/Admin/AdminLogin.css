@@ -1,0 +1,114 @@
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  padding: 40px;
+}
+
+.admin-login-container {
+  background-color: var(--color-white);
+  padding: 60px 50px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 40px rgba(108, 91, 77, 0.15);
+}
+
+.admin-login-title {
+  font-family: 'Lighthaus', serif;
+  font-size: 36px;
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.admin-login-subtitle {
+  text-align: center;
+  color: var(--color-text-light);
+  margin-bottom: 35px;
+  font-size: 18px;
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-form-label {
+  font-size: 16px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.admin-form-input {
+  padding: 15px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-family: 'Cygre', sans-serif;
+  font-size: 18px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.admin-form-input:focus {
+  border-color: var(--color-primary);
+}
+
+.admin-login-btn {
+  padding: 18px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.admin-login-btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.admin-login-btn:disabled {
+  background-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.admin-error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 14px;
+  border-radius: 4px;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.admin-login-footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.admin-back-link {
+  color: var(--color-primary);
+  font-size: 16px;
+  text-decoration: underline;
+}
+
+.admin-back-link:hover {
+  opacity: 0.8;
+}

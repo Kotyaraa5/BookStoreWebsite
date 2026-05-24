@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/static/css/main.3f9ffeed.css",
+    "main.js": "/static/js/main.da6f3f70.js",
+    "static/media/Lighthaus.otf": "/static/media/Lighthaus.36df68f1ac523a9c34ff.otf",
+    "static/media/Cygre-Light.ttf": "/static/media/Cygre-Light.775c9598f223fcf81328.ttf",
+    "index.html": "/index.html",
+    "main.3f9ffeed.css.map": "/static/css/main.3f9ffeed.css.map",
+    "main.da6f3f70.js.map": "/static/js/main.da6f3f70.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.3f9ffeed.css",
+    "static/js/main.da6f3f70.js"
+  ]
+}

@@ -1,0 +1,444 @@
+.header {
+  background-color: var(--color-bg);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 60px;
+  position: relative;
+  min-height: 81px;
+}
+
+.logo {
+  font-family: 'Lighthaus', serif;
+  font-size: 39px;
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  font-weight: normal;
+}
+
+.nav {
+  display: flex;
+  gap: 50px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-link {
+  font-size: 24px;
+  color: var(--color-text);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.nav-link.active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.header-right a,
+.header-right .user-menu {
+  display: flex;
+  align-items: center;
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+.cart-link:hover {
+  opacity: 0.8;
+}
+
+.cart-icon-svg {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-icon-svg {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  display: block;
+}
+
+.user-icon-svg:hover {
+  opacity: 0.8;
+}
+
+.user-avatar-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-avatar-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.user-avatar-img:hover {
+  transform: scale(1.1);
+}
+
+.user-avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.user-avatar-circle:hover {
+  transform: scale(1.1);
+}
+
+.header-home .user-avatar-circle.home {
+  background-color: rgba(240, 233, 217, 0.9);
+}
+
+.user-avatar-circle.other {
+  background-color: #6C5B4D;
+}
+
+.user-avatar-svg {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-light);
+  font-size: 21px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.logout-btn:hover {
+  color: var(--color-primary);
+}
+
+/* ===== Большие экраны (1200px+) ===== */
+@media (min-width: 1200px) {
+  .header-content {
+    padding: 20px 60px;
+  }
+}
+
+/* ===== Ноутбуки (992px - 1199px) ===== */
+@media (max-width: 1200px) {
+  .header-content {
+    padding: 18px 40px;
+  }
+  
+  .nav {
+    gap: 35px;
+  }
+  
+  .nav-link {
+    font-size: 21px;
+  }
+  
+  .logo {
+    font-size: 32px;
+  }
+  
+  .cart-icon-svg,
+  .user-icon-svg {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .user-avatar-img,
+  .user-avatar-circle {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .header-right {
+    gap: 25px;
+  }
+}
+
+/* ===== Планшеты (768px - 991px) ===== */
+@media (max-width: 991px) {
+  .header-content {
+    padding: 15px 30px;
+    min-height: 70px;
+  }
+
+  .nav {
+    position: static;
+    transform: none;
+    gap: 25px;
+  }
+
+  .nav-link {
+    font-size: 18px;
+  }
+
+  .logo {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+  
+  .cart-icon-svg,
+  .user-icon-svg {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .user-avatar-img,
+  .user-avatar-circle {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .user-avatar-svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .cart-badge {
+    font-size: 12px;
+    width: 22px;
+    height: 22px;
+    top: -6px;
+    right: -6px;
+  }
+  
+  .header-right {
+    gap: 20px;
+  }
+}
+
+/* ===== Мобильные устройства (до 767px) ===== */
+@media (max-width: 767px) {
+  .header-content {
+    padding: 12px 20px;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    margin-top: 5px;
+  }
+  
+  .nav-link {
+    font-size: 16px;
+    padding: 5px 0;
+  }
+  
+  .nav-link.active {
+    border-bottom-width: 1px;
+  }
+
+  .logo {
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+  
+  .cart-icon-svg,
+  .user-icon-svg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .user-avatar-img,
+  .user-avatar-circle {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .user-avatar-svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .cart-badge {
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    top: -5px;
+    right: -5px;
+  }
+  
+  .header-right {
+    gap: 15px;
+  }
+}
+
+/* ===== Маленькие мобильные (до 480px) ===== */
+@media (max-width: 480px) {
+  .header-content {
+    padding: 10px 15px;
+    min-height: 55px;
+  }
+
+  .nav {
+    gap: 12px;
+    padding-top: 8px;
+  }
+  
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .logo {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+  
+  .cart-icon-svg,
+  .user-icon-svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .user-avatar-img,
+  .user-avatar-circle {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .user-avatar-svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .cart-badge {
+    font-size: 9px;
+    width: 16px;
+    height: 16px;
+    top: -4px;
+    right: -4px;
+  }
+  
+  .header-right {
+    gap: 12px;
+  }
+}
+
+/* ===== Очень маленькие экраны (до 375px) ===== */
+@media (max-width: 375px) {
+  .header-content {
+    padding: 8px 12px;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+  
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+}
+
+/* Стили для главной страницы */
+.header-home {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.header-home .cart-link:hover {
+  opacity: 0.8;
+}
+
+.header-home .cart-badge {
+  background-color: #F0E9D9;
+  color: #6C5B4D;
+}
+
+.header-home .logout-btn {
+  color: #F0E9D9;
+}
+
+.header-home .logout-btn:hover {
+  color: #FFFFFF;
+}
+
+/* На мобильных шапка должна быть непрозрачной */
+@media (max-width: 968px) {
+  .header-home {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-home .logout-btn {
+    color: var(--color-text-light);
+  }
+
+  .header-home .logout-btn:hover {
+    color: var(--color-primary);
+  }
+}
+
